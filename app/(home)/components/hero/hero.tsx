@@ -7,13 +7,11 @@ import { sectionHref } from '@/config/navigation'
 import type { Dictionary } from '@/content/locales/types'
 import { enterOrder } from '@/lib/enter'
 import { fill } from '@/lib/i18n'
+import { INTRO_SCRIPT } from '@/lib/intro'
 
-import { HeroAgendaCard } from './hero-agenda-card'
 import { HeroBackground } from './hero-background'
-import { HeroDashboardCard } from './hero-dashboard-card'
-import { HeroLandingCard } from './hero-landing-card'
-import { HeroToast } from './hero-toast'
-import { HeroVisual } from './hero-visual'
+import { HeroIntroCurtain } from './hero-intro-curtain'
+import { HeroLogo } from './hero-logo'
 
 type HeroProps = {
   copy: Dictionary['hero']
@@ -21,17 +19,25 @@ type HeroProps = {
 }
 
 /**
- * Primeira tela: o que a R0 Soft faz, os fatos que provam e a composição de telas em camadas. O texto entra uma vez
- * e fica parado; quem se move no scroll são as telas.
+ * Primeira tela: o que a R0 Soft faz, os fatos que provam e a logo em metal. Na primeira visita da sessão, a logo se
+ * forma no meio da tela antes de ir para o lugar dela (`lib/intro.ts`). O texto entra uma vez e fica parado.
+ *
+ * A seção não cria contexto de empilhamento (`isolate`) de propósito: o 0 de metal mora no fundo da página
+ * (`PageBackdrop`, em `-z-10`) e precisa passar entre as camadas do hero, na frente do fundo (`-z-30`) e da órbita
+ * (`-z-20`), atrás das etiquetas e do texto.
  */
 export const Hero = ({ copy, years }: HeroProps) => (
   <section
     aria-labelledby="hero-title"
-    className="relative isolate flex items-center overflow-clip pt-[calc(var(--header-height)+3rem)] pb-20 lg:min-h-dvh lg:pb-16"
+    data-intro-stage
+    className="relative flex items-center overflow-clip pt-[calc(var(--header-height)+3rem)] pb-20 lg:min-h-dvh lg:pb-16"
   >
+    {/* Liga a abertura antes da primeira pintura, para a cortina já nascer cobrindo a página. */}
+    <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
     <HeroBackground />
+    <HeroIntroCurtain caption={copy.intro} />
 
-    <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+    <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
       <div className="max-w-2xl">
         <Eyebrow data-enter style={enterOrder(0)}>
           {copy.eyebrow}
@@ -73,12 +79,7 @@ export const Hero = ({ copy, years }: HeroProps) => (
         </ul>
       </div>
 
-      <HeroVisual>
-        <HeroDashboardCard copy={copy.visual.dashboard} />
-        <HeroLandingCard copy={copy.visual.landing} />
-        <HeroAgendaCard copy={copy.visual.agenda} />
-        <HeroToast text={copy.visual.toast} />
-      </HeroVisual>
+      <HeroLogo orbit={copy.orbit} />
     </Container>
   </section>
 )

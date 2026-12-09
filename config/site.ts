@@ -4,12 +4,16 @@
  */
 export const siteConfig = {
   name: 'R0 Soft',
+  /** O 0 da marca em SVG (gerado por `scripts/brand/outlines.py`), que o Metallic Paint transforma em metal. */
+  markSrc: '/brand/r0-mark.svg',
   founder: {
     name: 'Yuri Leite Rodrigues',
     photo: '/images/yuri-leite-rodrigues.png',
   },
   contact: {
-    email: 'rodriguesyuri769@gmail.com',
+    email: 'rodriguesyuri.dev@gmail.com',
+    /** WhatsApp com DDI e DDD, só números. NÚMERO DE EXEMPLO: trocar pelo real antes de publicar. */
+    whatsapp: '5511900000000',
   },
   links: {
     linkedin: 'https://www.linkedin.com/in/yuri-leite-rodrigues/',

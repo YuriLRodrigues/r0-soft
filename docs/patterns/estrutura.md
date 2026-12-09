@@ -15,12 +15,12 @@
 Componente com mais de uma parte ganha pasta com nomes fixos:
 
 ```
-stack-marquee/
-  index.ts                     export { StackMarquee } from './stack-marquee'
-  stack-marquee.tsx            a view (Server Component), monta as partes
-  stack-marquee-track.tsx      a parte cliente ('use client')
-  use-stack-marquee.ts         o estado e a animação
-  stack-marquee.constants.ts   números com nome (velocidade, teto da aceleração)
+systems-marquee/
+  index.ts                     export { SystemsMarquee } from './systems-marquee'
+  systems-marquee.tsx            a view (Server Component), monta as partes
+  systems-marquee-track.tsx      a parte cliente ('use client')
+  use-systems-marquee.ts         o estado e a animação
+  systems-marquee.constants.ts   números com nome (velocidade, teto da aceleração)
 ```
 
 Um componente por arquivo, `export const` com arrow function, nada de `export default` fora das convenções do Next.
@@ -30,9 +30,13 @@ Quem usa importa da pasta (`@/components/interface/site-footer`), nunca do arqui
 
 Tudo é Server Component até precisar de navegador. A ilha cliente fica o mais baixo possível e recebe o resto pronto:
 
-- `HeroVisual` (cliente) recebe as quatro telas de exemplo (servidor) como `children` e só liga o parallax.
-- `ParallaxGroup` faz o mesmo para as capas dos projetos e a foto do "Sobre".
+- `ExperienceBento` (cliente) recebe os cards (servidor) como `children` e só liga a entrada.
+- `ParallaxGroup` faz o mesmo para a foto do "Sobre".
 - `ProcessSteps` é cliente porque a linha lima segue o scroll; o título da seção continua no servidor.
+
+Peças que valem para a página toda ficam no `layout.tsx`: o `PageBackdrop` (o 0 do fundo) e o `ContactDock` (o botão
+de contato do canto). Estado do navegador usado em mais de um lugar vira hook em `hooks/` (`useIntroDone`,
+`useActiveSection`).
 
 O dicionário é lido no servidor (`getDictionary()`) e desce por prop só a parte que a ilha usa.
 

@@ -1,0 +1,49 @@
+# CI do site: lint, tipos, testes e build em todo PR e em todo push na main.
+# O deploy (produção e prévia por PR) fica na hospedagem, ligada ao repositório. Ver docs/deploy/04-ci-cd.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Botão "Run workflow" na aba Actions, para rodar à mão.
+  workflow_dispatch:
+
+# O workflow só lê o código: nenhum passo escreve no repositório.
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela a rodada anterior. Na main, cada push roda até o fim.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Lint, tipos, testes e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # O `prepare` do package.json instala os hooks do husky; no CI não há commit, então pula.
+      HUSKY: 0
+      NEXT_TELEMETRY_DISABLED: 1
+      # Sem PUBLIC_SITE_URL: o build daqui só confere que o site compila, com o padrão do env/schema.ts.
+      # O endereço de produção é definido na hospedagem (docs/deploy/05-primeiro-deploy.md).
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Instalar o Node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar as dependências
+        run: npm ci
+
+      - name: Lint, tipos e testes
+        run: npm run check
+
+      - name: Build de produção
+        run: npm run build

@@ -17,7 +17,7 @@ export const SpotlightCard = ({ className, children, ...props }: ComponentProps<
     <div
       {...handlers}
       className={cn(
-        'relative rounded-(--radius-card) transition-[translate,--spot-on] duration-(--duration-fast) ease-smooth-out spotlight hover:-translate-y-0.5',
+        'relative rounded-(--radius-card) spotlight transition-[translate,--spot-on] duration-(--duration-fast) ease-smooth-out hover:-translate-y-0.5',
         className,
       )}
       {...props}
