@@ -1,0 +1,34 @@
+# dependências
+/node_modules
+
+# testes
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# produção
+/build
+
+# diversos
+.DS_Store
+*.pem
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# env: só o exemplo entra no git
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# Taste Skill: capturas e histórico locais
+.taste-skill
+
+# Skill do tasteskill: 39 MB de fotos, ícones e cenas de terceiros. Fica só na máquina; para reinstalar,
+# `npx skills add Leonxlnx/taste-skill` (a origem e o commit estão no skills-lock.json).
+/.claude/skills/design-taste-frontend/

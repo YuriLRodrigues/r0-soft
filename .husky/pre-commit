@@ -1,0 +1,2 @@
+# --max-arg-length: no Windows o cmd recusa linha acima de 8191 caracteres; 6000 deixa folga para os binários .cmd
+npx lint-staged --max-arg-length 6000

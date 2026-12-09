@@ -1,0 +1,17 @@
+/**
+ * A única leitura da preferência de movimento do aparelho (o lint barra a mídia em qualquer outro arquivo). O GSAP, o
+ * Lenis e o Motion seguem esta mesma resposta: com movimento reduzido, nada se move sozinho e o conteúdo já nasce no
+ * estado final. Ver docs/patterns/movimento.md.
+ */
+const QUERY = '(prefers-reduced-motion: reduce)'
+
+const mediaQuery = () => (typeof window === 'undefined' ? null : window.matchMedia(QUERY))
+
+export const prefersReducedMotion = () => mediaQuery()?.matches ?? false
+
+export const subscribeReducedMotion = (onChange: () => void) => {
+  const media = mediaQuery()
+  if (!media) return () => {}
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}

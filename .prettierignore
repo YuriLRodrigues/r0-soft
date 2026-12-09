@@ -1,0 +1,19 @@
+# Dependências e artefatos de build
+node_modules
+.next
+out
+build
+coverage
+
+# Lockfile e arquivos estáticos
+package-lock.json
+public
+app/fonts
+
+# Docs em prosa: o exemplo é ilustrativo, não reformatar
+docs
+
+# skills de terceiros: o agente lê, ninguém formata
+.claude
+.agents
+skills-lock.json

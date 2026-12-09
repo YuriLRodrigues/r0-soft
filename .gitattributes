@@ -1,0 +1,13 @@
+# Todo texto entra no repositório com LF, seja qual for o core.autocrlf de quem clonou.
+* text=auto eol=lf
+
+# Binários: nunca normalizar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
