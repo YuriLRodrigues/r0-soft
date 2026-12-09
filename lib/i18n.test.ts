@@ -35,7 +35,6 @@ describe.each(LOCALES)('dicionário %s', (locale) => {
       dictionary.hero.secondaryCta,
       dictionary.solutions.title,
       dictionary.process.title,
-      dictionary.projects.title,
       dictionary.about.title,
       dictionary.contact.title,
       ...Object.values(dictionary.solutions.items).map((item) => item.title),

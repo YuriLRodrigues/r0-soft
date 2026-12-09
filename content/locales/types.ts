@@ -4,13 +4,28 @@ import type { SectionId } from '@/config/navigation'
  * Forma do dicionário de textos do site. Todo idioma novo (`en.ts`, `es.ts`) implementa este tipo inteiro, e o
  * TypeScript acusa a chave que faltar. Lacunas como `{years}` são preenchidas pelo `fill` de `lib/i18n.ts`.
  */
+/** Os tipos de sistema da faixa abaixo do hero, na ordem de `SYSTEM_ORDER`. */
+export type SystemId =
+  | 'site'
+  | 'landing'
+  | 'scheduling'
+  | 'store'
+  | 'menu'
+  | 'dashboard'
+  | 'stock'
+  | 'finance'
+  | 'crm'
+  | 'quotes'
+  | 'clientPortal'
+  | 'members'
+  | 'clinic'
+  | 'billing'
+  | 'loyalty'
+  | 'reports'
+
 export type SolutionId = 'landing' | 'dashboards' | 'scheduling' | 'custom' | 'integrations' | 'hosting'
 
 export type StatId = 'years' | 'systems' | 'users' | 'launch'
-
-export type ProjectId = 'turboRepoTemplate' | 'fullstackTemplates' | 'nitroHub' | 'workoutTracker'
-
-type Labeled = { label: string; value: string }
 
 export type Dictionary = {
   meta: {
@@ -24,8 +39,6 @@ export type Dictionary = {
     closeMenu: string
     themeToDark: string
     themeToLight: string
-    pauseAnimation: string
-    resumeAnimation: string
     newTab: string
   }
   nav: {
@@ -43,16 +56,14 @@ export type Dictionary = {
     secondaryCta: string
     /** Fato da primeira tela, com `{years}`. */
     facts: string[]
-    visual: {
-      dashboard: { title: string; period: string; chart: string; metrics: Labeled[]; days: string[] }
-      agenda: { title: string; slots: { time: string; name: string; status: string }[] }
-      landing: { title: string; url: string; metrics: Labeled[] }
-      toast: string
-    }
+    /** As três etiquetas em volta da logo (as frentes de trabalho). */
+    orbit: string[]
+    /** A legenda da cortina da abertura. */
+    intro: string
   }
-  stack: {
+  systems: {
     label: string
-    items: string[]
+    items: Record<SystemId, string>
   }
   solutions: {
     eyebrow: string
@@ -66,20 +77,14 @@ export type Dictionary = {
     title: string
     description: string
     stats: Record<StatId, { prefix?: string; suffix?: string; label: string; detail: string; spoken: string }>
+    /** O caminho no card dos anos: de onde veio a experiência, em ordem. */
+    track: { label: string; stops: { when: string; what: string }[] }
   }
   process: {
     eyebrow: string
     title: string
     description: string
     steps: { title: string; description: string; deliverable: string }[]
-  }
-  projects: {
-    eyebrow: string
-    title: string
-    description: string
-    cta: string
-    repoCta: string
-    items: Record<ProjectId, { name: string; tagline: string; description: string; imageAlt: string }>
   }
   about: {
     eyebrow: string
@@ -100,15 +105,36 @@ export type Dictionary = {
     emailCopied: string
     linkedinCta: string
   }
+  /** O botão flutuante de contato, no canto de baixo: abre WhatsApp, e-mail e LinkedIn. */
+  contactDock: {
+    open: string
+    close: string
+    title: string
+    whatsapp: string
+    whatsappHint: string
+    /** A mensagem que já vem escrita no WhatsApp. */
+    whatsappMessage: string
+    email: string
+    linkedin: string
+  }
   footer: {
+    /** O fecho do rodapé: o que quer dizer o nome, ao lado do pouso do 0 de metal. */
+    brand: {
+      eyebrow: string
+      nameLead: string
+      /** O fim da frase, em lima. */
+      nameAccent: string
+      description: string
+    }
     tagline: string
     /** Título (e nome do `<nav>`) da coluna das seções. */
     sectionsTitle: string
-    /** Título da coluna dos links de fora (e-mail, redes, portfólio). */
+    /** Título da coluna dos contatos (e-mail, WhatsApp, LinkedIn). */
+    contactTitle: string
+    /** Título da coluna dos links de fora (GitHub, portfólio, currículo). */
     elsewhereTitle: string
     /** Com `{year}`. */
     rights: string
-    madeBy: string
     backToTop: string
   }
   notFound: {

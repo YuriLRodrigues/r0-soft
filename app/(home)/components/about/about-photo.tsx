@@ -19,6 +19,7 @@ export const AboutPhoto = ({ alt, role }: AboutPhotoProps) => (
           fill
           sizes="(min-width: 1024px) 460px, (min-width: 640px) 28rem, 92vw"
           className="object-cover object-[50%_30%]"
+          draggable={false}
           quality={90}
         />
       </div>

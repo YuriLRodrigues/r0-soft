@@ -15,6 +15,8 @@ ao Tailwind (`bg-surface`, `text-muted-foreground`…). Personalizar é trocar v
 | `ring`                               | Anel de foco (no painel lima, vira grafite)                   |
 | `glow`                               | Brilho e sombra do botão primário                             |
 | `dot-base`, `dot-active`             | Pontos do fundo do hero (o DotGrid lê as variáveis)           |
+| `glass`, `glass-edge`                | Corpo e reflexo de cima dos cards de vidro                    |
+| `metal-core`, `metal-deep`, `metal-shine` | O metal do Ø: miolo verde-escuro, fundo dele e reflexo claro (iguais nos dois temas) |
 
 Lima nunca é cor de texto sobre fundo claro: para isso existe o `primary-ink`. Violeta não entra.
 
@@ -28,10 +30,35 @@ Lima nunca é cor de texto sobre fundo claro: para isso existe o `primary-ink`. 
 
 ## Superfícies e forma
 
-- Um card só: `surface-card` (fundo `surface`, borda fina, `--radius-card`). Painel grande: `--radius-panel`.
+- Os cards das seções são de vidro (`spotlight`, pelo `SpotlightCard`): fundo `glass`, desfoque e a luz lima que
+  segue o ponteiro. O Ø do fundo passa atrás deles, desfocado. `surface-card` (fundo `surface`, borda fina) fica
+  para a moldura das telas (`AppFrame`). Raio: `--radius-card`; painel grande: `--radius-panel`.
 - `surface-glass` é só fundo e desfoque; a borda fica com quem usa (o cabeçalho tem só a de baixo).
-- `spotlight`: a luz lima que segue o ponteiro nos cards de solução (o `SpotlightCard` escreve as variáveis).
+- O metal do Ø em miniatura: `metal-glass` nos selos de ícone (soluções, faixa, botão de contato), com o reflexo que
+  corre no hover (`--metal-x`), e `metal-dot`, a bolinha que marca a seção no menu e o passo ativo do processo. O
+  fundo do link do menu é opaco (`surface-2`), de canto pouco arredondado.
+- `numeral-outline`: número grande só com o traço (os passos do processo), que acende em `primary-ink`.
+
+- Desfoque: escreva sempre `-webkit-backdrop-filter` antes de `backdrop-filter`. Na ordem contrária, o Lightning CSS
+  deixa só o prefixado e o Chrome perde o desfoque.
+- Nada de `opacity` nos ancestrais de um card de vidro: o `backdrop-filter` para de desfocar o que está atrás.
 - `grid-lines` e `grain` para textura de fundo, sempre atrás (`-z-10`) e `aria-hidden`.
+
+## A marca
+
+- A marca escrita é "r0/soft", em minúsculas, como um caminho de código: os contornos da Geist Mono (a fonte de código
+  do site) em peso 600, com o espaçamento da própria fonte. As letras ficam na cor do texto e a barra em `primary-ink`
+  (lima no escuro, verde-escuro no claro). O zero é o da fonte sem a barra de dentro, um 0 limpo: nada de zero
+  cortado, que lembra o sinal de proibido. Nada de "r0/soft" solto em texto: a marca não depende da fonte carregar.
+- O símbolo é "r0_": o começo do nome com o cursor em lima, como num terminal à espera do resto. Vai no favicon, no
+  ícone do iPhone e na legenda da abertura.
+- O metal do fundo (`PageBackdrop`) é o 0 sozinho, a mesma forma de "r0/soft".
+- `R0Wordmark` e `R0Symbol` (`components/ui/r0-brand`) são sem estado; a cor vem do texto (`text-foreground`). A logo
+  viva do topo, do menu e do rodapé é a `R0Logo` (`components/interface/r0-logo`), que desenha a barra
+  (`data-brand-slash`, uma linha recortada nas pontas retas da fonte) ao abrir, no hover e a cada seção.
+- Os contornos, o `app/icon.svg` e a máscara do metal (`public/brand/r0-mark.svg`) saem do
+  `scripts/brand/outlines.py` (fontTools e skia-pathops). Para mudar peso, cor ou folga, mude o script e gere de
+  novo; não edite os números à mão.
 
 ## Botões
 

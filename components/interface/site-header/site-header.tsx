@@ -2,10 +2,10 @@ import Link from 'next/link'
 
 import { ArrowUpRight } from 'lucide-react'
 
+import { R0Logo } from '@/components/interface/r0-logo'
 import { ThemeToggle } from '@/components/interface/theme-toggle'
 import { ButtonLink } from '@/components/ui/button-link'
 import { Container } from '@/components/ui/container'
-import { R0Logo } from '@/components/ui/r0-logo'
 import { sectionHref } from '@/config/navigation'
 import type { Dictionary } from '@/content/locales/types'
 
@@ -26,7 +26,7 @@ export const SiteHeader = ({ nav, common }: SiteHeaderProps) => {
     <SiteHeaderFrame>
       <Container className="flex h-(--header-height) items-center justify-between gap-6">
         <Link href="/" aria-label={nav.home} className="-m-2 rounded-xl p-2">
-          <R0Logo />
+          <R0Logo followSections />
         </Link>
 
         <SiteHeaderNav ariaLabel={nav.ariaLabel} labels={nav.labels} />

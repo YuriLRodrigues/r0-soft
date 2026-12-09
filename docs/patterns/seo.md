@@ -11,7 +11,9 @@
 ## Imagens e ícones
 
 - `app/opengraph-image.tsx`: a prévia do link (1200x630), gerada no build com o título e os fatos do hero.
-- `app/icon.svg`: a marca R0 (o mesmo desenho do `R0Mark`). `app/manifest.ts` aponta para ele.
+- `app/icon.svg`: o símbolo "r0_", com o cursor em lima, num quadrado grafite, gerado por
+  `scripts/brand/outlines.py`. `app/manifest.ts` aponta para ele. O `apple-icon.tsx` (o mesmo símbolo) e a
+  `opengraph-image.tsx` ("r0/soft") desenham com os contornos de `R0_BRAND` (`components/ui/r0-brand`).
 
 ## Dados estruturados
 

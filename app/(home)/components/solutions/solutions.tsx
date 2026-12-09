@@ -2,10 +2,14 @@ import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/ui/section-heading'
 import type { Dictionary } from '@/content/locales/types'
 
+import { SOLUTION_ART } from './solution-art'
 import { SolutionCard } from './solution-card'
 import { SOLUTION_ICONS, SOLUTION_ORDER } from './solutions.constants'
 
-/** As seis soluções da R0 Soft, em cards de mesmo peso. */
+/**
+ * As seis soluções da R0 Soft, cada uma com a cena ilustrada do negócio do cliente (`SOLUTION_ART`): o que mais se
+ * vende primeiro.
+ */
 export const Solutions = ({ copy }: { copy: Dictionary['solutions'] }) => (
   <section id="solutions" aria-labelledby="solutions-title" className="py-(--section-space)">
     <Container>
@@ -18,7 +22,7 @@ export const Solutions = ({ copy }: { copy: Dictionary['solutions'] }) => (
       />
       <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
         {SOLUTION_ORDER.map((id, index) => (
-          <SolutionCard key={id} index={index} icon={SOLUTION_ICONS[id]} {...copy.items[id]} />
+          <SolutionCard key={id} index={index} icon={SOLUTION_ICONS[id]} art={SOLUTION_ART[id]} {...copy.items[id]} />
         ))}
       </ul>
     </Container>

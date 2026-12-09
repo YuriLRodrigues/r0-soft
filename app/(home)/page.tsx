@@ -11,9 +11,10 @@ import { Contact } from './components/contact'
 import { Experience } from './components/experience'
 import { Hero } from './components/hero'
 import { Process } from './components/process'
-import { Projects } from './components/projects'
 import { Solutions } from './components/solutions'
-import { StackMarquee } from './components/stack-marquee'
+import { SOLUTION_ORDER } from './components/solutions/solutions.constants'
+import { SystemsMarquee } from './components/systems-marquee'
+import { SYSTEM_ORDER } from './components/systems-marquee/systems-marquee.constants'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -27,18 +28,19 @@ const HomePage = () => {
     siteUrl: env.PUBLIC_SITE_URL,
     meta: copy.meta,
     role: copy.about.role,
-    services: Object.values(copy.solutions.items).map((item) => item.title),
+    services: SOLUTION_ORDER.map((id) => copy.solutions.items[id]),
+    systems: SYSTEM_ORDER.map((id) => copy.systems.items[id]),
+    catalogName: copy.solutions.title,
   })
 
   return (
     <>
       <JsonLd data={jsonLd} />
       <Hero copy={copy.hero} years={stats.years} />
-      <StackMarquee copy={copy.stack} common={copy.common} />
+      <SystemsMarquee copy={copy.systems} />
       <Solutions copy={copy.solutions} />
       <Experience copy={copy.experience} stats={stats} />
       <Process copy={copy.process} />
-      <Projects copy={copy.projects} newTabLabel={copy.common.newTab} />
       <About copy={copy.about} newTabLabel={copy.common.newTab} />
       <Contact copy={copy.contact} newTabLabel={copy.common.newTab} />
     </>
